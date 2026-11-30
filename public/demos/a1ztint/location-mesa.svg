@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2026"/><stop offset="1" stop-color="#0b0c0e"/></linearGradient>
+    <radialGradient id="sun" cx="0.82" cy="0.18" r="0.55"><stop offset="0" stop-color="#ff0000" stop-opacity="0.45"/><stop offset="1" stop-color="#ff0000" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#g)"/>
+  <rect width="1600" height="1000" fill="url(#sun)"/>
+  <path d="M0 760 L420 640 L760 700 L1120 600 L1600 690 L1600 1000 L0 1000 Z" fill="#15171b"/>
+  <text x="800" y="480" text-anchor="middle" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#ffffff" opacity="0.85">PLACEHOLDER IMAGE</text>
+  <text x="800" y="540" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" fill="#a3a9b5">Mesa shop front</text>
+  <text x="800" y="590" text-anchor="middle" font-family="monospace" font-size="22" fill="#ff0000">public/demos/a1ztint/location-mesa.svg</text>
+</svg>

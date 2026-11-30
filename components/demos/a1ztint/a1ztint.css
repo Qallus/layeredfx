@@ -1,0 +1,124 @@
+/* A1Z Tint demo theme. Everything is scoped to .a1z so nothing leaks into LayeredFX.
+   Swap the brand colours and fonts here once the owner supplies brand assets.
+   Dark is the default; .a1z[data-theme="light"] overrides the colours below.
+   .a1z-force-dark keeps a block dark in both modes (used by the photo hero). */
+.a1z, .a1z .a1z-force-dark {
+  --a1z-bg: #0b0c0e;          /* near-black base */
+  --a1z-bg-rgb: 11 12 14;     /* same colour as RGB channels, for translucent layers; keep in sync */
+  --a1z-surface: #15171b;     /* cards, header */
+  --a1z-surface-rgb: 21 23 27;
+  --a1z-surface-2: #1d2026;   /* raised cards, inputs */
+  --a1z-line: #2a2e36;        /* borders */
+  --a1z-text: #ffffff;
+  --a1z-muted: #a3a9b5;
+  --a1z-accent: #ff0000;      /* single accent: red */
+  --a1z-accent-hover: #ff3333;
+  --a1z-accent-ink: #0b0c0e;  /* text on accent (dark text on #ff0000 passes contrast; white does not) */
+  --a1z-success: #3ddc84;
+}
+
+.a1z[data-theme="light"] {
+  --a1z-bg: #f5f6f8;
+  --a1z-bg-rgb: 245 246 248;
+  --a1z-surface: #ffffff;
+  --a1z-surface-rgb: 255 255 255;
+  --a1z-surface-2: #eef0f3;
+  --a1z-line: #d8dce2;
+  --a1z-text: #0b0c0e;
+  --a1z-muted: #4f5662;
+  --a1z-accent: #d00000;      /* darker red so small accent text passes contrast on white */
+  --a1z-accent-hover: #a80000;
+  --a1z-accent-ink: #ffffff;
+  --a1z-success: #138a4a;
+}
+
+/* Re-declared after the light block so it wins inside forced-dark areas. */
+.a1z[data-theme="light"] .a1z-force-dark {
+  --a1z-bg: #0b0c0e;
+  --a1z-bg-rgb: 11 12 14;
+  --a1z-surface: #15171b;
+  --a1z-surface-rgb: 21 23 27;
+  --a1z-surface-2: #1d2026;
+  --a1z-line: #2a2e36;
+  --a1z-text: #ffffff;
+  --a1z-muted: #a3a9b5;
+  --a1z-accent: #ff0000;
+  --a1z-accent-hover: #ff3333;
+  --a1z-accent-ink: #0b0c0e;
+}
+.a1z .a1z-force-dark { color: var(--a1z-text); }
+
+.a1z {
+  --a1z-font-body: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --a1z-font-display: "Arial Narrow", "Roboto Condensed", "Helvetica Neue Condensed", "Segoe UI", system-ui, sans-serif;
+  --a1z-radius: 14px;
+  --a1z-header-h: 64px;
+
+  min-height: 100dvh;
+  background: var(--a1z-bg);
+  color: var(--a1z-text);
+  font-family: var(--a1z-font-body);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+}
+
+/* Root layout paints the body light; cover it while this page is mounted (overscroll, short viewports). */
+body:has(.a1z) { background: #0b0c0e; }
+body:has(.a1z[data-theme="light"]) { background: #f5f6f8; }
+.a1z { color-scheme: dark; }
+.a1z[data-theme="light"] { color-scheme: light; }
+
+.a1z :where(section[id]) { scroll-margin-top: calc(var(--a1z-header-h) + 44px); }
+
+.a1z .a1z-display {
+  font-family: var(--a1z-font-display);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.a1z .a1z-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--a1z-accent);
+}
+
+.a1z .a1z-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.15rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.a1z .a1z-btn-primary { background: var(--a1z-accent); color: var(--a1z-accent-ink); }
+.a1z .a1z-btn-primary:hover { background: var(--a1z-accent-hover); }
+.a1z .a1z-btn-ghost { border: 1px solid var(--a1z-line); color: var(--a1z-text); }
+.a1z .a1z-btn-ghost:hover { border-color: var(--a1z-muted); }
+
+.a1z :where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--a1z-accent);
+  outline-offset: 2px;
+}
+
+/* Unfilled [PLACEHOLDER] values from data.ts render visibly so they are easy to spot. */
+.a1z .a1z-placeholder {
+  border: 1px dashed var(--a1z-accent);
+  border-radius: 6px;
+  padding: 0 0.35em;
+  color: var(--a1z-accent);
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a1z *, .a1z *::before, .a1z *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

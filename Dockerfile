@@ -1,6 +1,10 @@
 FROM node:22-alpine AS dependencies
 WORKDIR /app
 COPY package*.json ./
+# onnxruntime-node (via @huggingface/transformers) otherwise tries to download CUDA GPU binaries on
+# Linux x64 during install; that download can 404 and fail the build. The server has no GPU, and the
+# CPU runtime still installs normally.
+ENV ONNXRUNTIME_NODE_INSTALL_CUDA=skip
 # Generate and commit package-lock.json locally before production deployment.
 RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
 
